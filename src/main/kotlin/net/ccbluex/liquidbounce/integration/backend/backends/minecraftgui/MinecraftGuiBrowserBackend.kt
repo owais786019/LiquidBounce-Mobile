@@ -81,13 +81,9 @@ class MinecraftGuiBrowserBackend : BrowserBackend {
         priority = priority,
         incognito = incognito,
         inputAcceptor = inputAcceptor
-    ).also(tabs::sortedInsert)
+    ).also { tabs.sortedInsert(it, MinecraftGuiBrowser::priority) }
 
     internal fun removeTab(tab: MinecraftGuiBrowser) {
         tabs.remove(tab)
-    }
-
-    private fun MutableList<MinecraftGuiBrowser>.sortedInsert(tab: MinecraftGuiBrowser) {
-        sortedInsert(tab, MinecraftGuiBrowser::priority)
     }
 }
