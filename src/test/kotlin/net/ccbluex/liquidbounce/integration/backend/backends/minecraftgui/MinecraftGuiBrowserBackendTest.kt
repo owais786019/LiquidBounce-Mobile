@@ -46,8 +46,8 @@ class MinecraftGuiBrowserBackendTest {
         val backend = MinecraftGuiBrowserBackend().apply { start() }
         val viewport = BrowserViewport(0, 0, 100, 100)
 
-        val first = backend.createBrowser("clickgui", viewport, priority = 1)
-        val second = backend.createBrowser("hud", viewport, priority = 2)
+        val first = backend.createNativeBrowser("clickgui", viewport, priority = 1)
+        val second = backend.createNativeBrowser("hud", viewport, priority = 2)
 
         assertEquals(2, backend.browsers.size)
         assertEquals(1, first.priority)

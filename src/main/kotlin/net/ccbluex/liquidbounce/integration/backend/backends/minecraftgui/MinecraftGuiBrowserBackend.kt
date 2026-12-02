@@ -72,6 +72,15 @@ class MinecraftGuiBrowserBackend : BrowserBackend {
         priority: Short,
         incognito: Boolean,
         inputAcceptor: InputAcceptor?
+    ): Browser = createNativeBrowser(url, position, settings, priority, incognito, inputAcceptor)
+
+    internal fun createNativeBrowser(
+        url: String,
+        position: BrowserViewport,
+        settings: BrowserSettings? = null,
+        priority: Short = 0,
+        incognito: Boolean = false,
+        inputAcceptor: InputAcceptor? = null
     ): Browser = MinecraftGuiBrowser(
         backend = this,
         url = url,
