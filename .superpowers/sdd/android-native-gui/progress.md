@@ -10,3 +10,8 @@ Task 3: pending — native ClickGUI.
 Task 4: pending — native HUD.
 Task 5: pending — AWT audit.
 Task 6: pending — final verification.
+
+Task 1 review:
+- Spec: native BrowserBackend/Browser with no native libs — matches.
+- Quality fixes applied: constructor parameter name, sortedInsert collision, detekt function-count suppression, removed Minecraft-window dependency from unit test, removed unused import.
+- CI run 46864557888 pending (watch interval 2).

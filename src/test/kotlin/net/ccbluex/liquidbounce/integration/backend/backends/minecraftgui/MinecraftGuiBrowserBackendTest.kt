@@ -11,7 +11,7 @@
 package net.ccbluex.liquidbounce.integration.backend.backends.minecraftgui
 
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.EmptyCoroutineContext
+import kotlin.coroutines.EmptyCoroutineContext
 import net.ccbluex.liquidbounce.integration.backend.browser.BrowserState
 import net.ccbluex.liquidbounce.integration.backend.browser.BrowserViewport
 import net.ccbluex.liquidbounce.integration.task.TaskManager
