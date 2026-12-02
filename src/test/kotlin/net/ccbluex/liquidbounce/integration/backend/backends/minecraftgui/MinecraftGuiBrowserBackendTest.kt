@@ -12,7 +12,6 @@ package net.ccbluex.liquidbounce.integration.backend.backends.minecraftgui
 
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.EmptyCoroutineContext
-import net.ccbluex.liquidbounce.integration.backend.browser.BrowserSettings
 import net.ccbluex.liquidbounce.integration.backend.browser.BrowserState
 import net.ccbluex.liquidbounce.integration.backend.browser.BrowserViewport
 import net.ccbluex.liquidbounce.integration.task.TaskManager
@@ -45,11 +44,10 @@ class MinecraftGuiBrowserBackendTest {
     @Test
     fun `created tabs have no texture and are removed on close`() {
         val backend = MinecraftGuiBrowserBackend().apply { start() }
-        val settings = BrowserSettings(0) { }
         val viewport = BrowserViewport(0, 0, 100, 100)
 
-        val first = backend.createBrowser("clickgui", viewport, settings, priority = 1)
-        val second = backend.createBrowser("hud", viewport, settings, priority = 2)
+        val first = backend.createBrowser("clickgui", viewport, priority = 1)
+        val second = backend.createBrowser("hud", viewport, priority = 2)
 
         assertEquals(2, backend.browsers.size)
         assertEquals(1, first.priority)

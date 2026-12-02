@@ -36,7 +36,7 @@ class MinecraftGuiBrowser(
     private val backend: MinecraftGuiBrowserBackend,
     url: String,
     viewport: BrowserViewport,
-    @Suppress("UNUSED_PARAMETER") private val settings: BrowserSettings,
+    @Suppress("UNUSED_PARAMETER") private val settings: BrowserSettings?,
     override var priority: Short = 0,
     incognito: Boolean = false,
     @Suppress("UNUSED_PARAMETER") inputAcceptor: InputAcceptor? = null
