@@ -31,6 +31,7 @@ import net.ccbluex.liquidbounce.integration.backend.input.InputHandler
  *
  * It deliberately has no texture: rendering and input belong to the screen that is open.
  */
+@Suppress("TooManyFunctions")
 class MinecraftGuiBrowser(
     private val backend: MinecraftGuiBrowserBackend,
     url: String,
