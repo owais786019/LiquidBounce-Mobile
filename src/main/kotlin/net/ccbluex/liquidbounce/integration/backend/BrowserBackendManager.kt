@@ -31,6 +31,7 @@ import net.ccbluex.liquidbounce.event.handler
 import net.ccbluex.liquidbounce.features.addon.AddonApi
 import net.ccbluex.liquidbounce.features.global.GlobalManager
 import net.ccbluex.liquidbounce.integration.backend.backends.external.ExternalSystemBrowserBackend
+import net.ccbluex.liquidbounce.integration.backend.backends.minecraftgui.MinecraftGuiBrowserBackend
 import net.ccbluex.liquidbounce.integration.backend.browser.GlobalBrowserSettings
 import net.ccbluex.liquidbounce.integration.interop.persistant.PersistentLocalStorage
 import net.ccbluex.liquidbounce.integration.task.TaskManager
@@ -38,6 +39,7 @@ import net.ccbluex.liquidbounce.utils.client.clientLogger
 import net.ccbluex.liquidbounce.utils.client.env
 import net.ccbluex.liquidbounce.utils.client.mc
 import net.ccbluex.liquidbounce.utils.kotlin.EventPriorityConvention.FIRST_PRIORITY
+import java.io.File
 
 /**
  * Overrides the player's choice.
@@ -47,6 +49,11 @@ var isBrowserDisabled = env("LB_BROWSER_SKIP", "net.ccbluex.liquidbounce.browser
     ?: false
 @AddonApi
 val isBrowserSkipped get() = isBrowserDisabled || browserBackend == "none"
+
+internal const val NATIVE_BACKEND_ID = "minecraft-gui"
+
+internal fun shouldUseNativeBackend(forcedBackend: String?, android: Boolean): Boolean =
+    forcedBackend == NATIVE_BACKEND_ID || (forcedBackend == null && android)
 
 object BrowserBackendManager : EventListener {
 
@@ -67,8 +74,22 @@ object BrowserBackendManager : EventListener {
     var pendingSelection: CompletableDeferred<BrowserBackendProvider>? = null
         private set
 
+    private val nativeBackendProvider = BrowserBackendProvider(
+        NATIVE_BACKEND_ID,
+        "Minecraft GUI",
+        "Renders the client screens directly with Minecraft's GUI system.",
+        selectable = false
+    ) { MinecraftGuiBrowserBackend() }
+
+    private val isAndroid: Boolean by lazy {
+        System.getenv("ANDROID_ROOT") != null || File("/system/build.prop").exists() ||
+            listOf("java.runtime.name", "java.vm.name", "java.vendor", "java.home")
+                .any { System.getProperty(it)?.contains("android", ignoreCase = true) == true }
+    }
+
     // Chromium comes from the bundled CEF add-on
     init {
+        registerBackend(nativeBackendProvider)
         registerBackend(BrowserBackendProvider(
             "external",
             "System browser",
@@ -106,6 +127,12 @@ object BrowserBackendManager : EventListener {
         if (browserBackend == "none") {
             logger.warn("Environment variable 'LB_BROWSER_BACKEND' is set to 'none'.")
             isBrowserDisabled = true
+            return
+        }
+
+        if (shouldUseNativeBackend(browserBackend, isAndroid)) {
+            logger.info("Using the native Minecraft GUI backend.")
+            use(nativeBackendProvider, taskManager)
             return
         }
 
