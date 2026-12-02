@@ -37,7 +37,7 @@ class MinecraftGuiBrowser(
     viewport: BrowserViewport,
     @Suppress("UNUSED_PARAMETER") private val settings: BrowserSettings,
     override var priority: Short = 0,
-    override val isIncognito: Boolean = false,
+    incognito: Boolean = false,
     @Suppress("UNUSED_PARAMETER") inputAcceptor: InputAcceptor? = null
 ) : Browser, InputHandler {
 
@@ -50,6 +50,8 @@ class MinecraftGuiBrowser(
     override var viewport: BrowserViewport = viewport
 
     override var visible: Boolean = true
+
+    override val isIncognito: Boolean = incognito
 
     override var url: String = url
 
