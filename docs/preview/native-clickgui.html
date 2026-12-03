@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LiquidBounce Native ClickGUI — preview</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; background:#4b4b4b; font-family:Inter,Roboto,Arial,sans-serif; color:#fff; }
+  .overlay { position:absolute; inset:0; background:rgba(0,0,0,.55); }
+  .tabs { position:absolute; top:16px; left:50%; transform:translateX(-50%); display:flex; background:#0d0d0d; border-radius:22px; padding:3px; box-shadow:0 4px 18px rgba(0,0,0,.5); }
+  .tab { padding:7px 18px; border-radius:18px; font-size:13px; color:#aaa; }
+  .tab.active { color:#fff; box-shadow:inset 0 0 0 2px #4677ff; }
+  .search { position:absolute; top:70px; left:340px; right:40px; height:50px; background:#0b0b0b; border-radius:25px; box-shadow:0 6px 20px rgba(0,0,0,.45); display:flex; align-items:center; padding:0 22px; color:#777; font-size:15px; }
+  .panel { position:absolute; left:20px; width:220px; background:#0b0b0b; border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,.5); border-bottom:2px solid #4677ff; overflow:hidden; }
+  .head { height:34px; display:flex; align-items:center; justify-content:space-between; padding:0 12px; font-size:14px; font-weight:600; }
+  .head .sign { color:#4677ff; font-size:16px; }
+  .row { display:flex; align-items:center; justify-content:space-between; height:24px; padding:0 12px; font-size:12px; border-top:1px solid rgba(255,255,255,.04); }
+  .row.on { color:#7aa2ff; }
+  .row .right { color:#8a8a8a; font-size:11px; }
+  .setting { height:22px; padding:0 12px 0 22px; font-size:11px; display:flex; align-items:center; justify-content:space-between; }
+  .toggle { width:22px; height:11px; border-radius:6px; background:#3b3b3b; position:relative; }
+  .toggle.on { background:#2f4d88; }
+  .knob { position:absolute; top:1px; left:1px; width:9px; height:9px; border-radius:50%; background:#c8c8c8; }
+  .toggle.on .knob { left:12px; background:#6a9cff; }
+  .track { width:110px; height:3px; background:#464646; position:relative; border-radius:2px; }
+  .fill { position:absolute; left:0; top:0; bottom:0; background:#4677ff; border-radius:2px; }
+  .thumb { position:absolute; top:-4px; width:10px; height:10px; border-radius:50%; background:#6a9cff; }
+  .choice { background:#4677ff; padding:2px 12px; border-radius:6px; font-size:11px; }
+  .textval { border-bottom:1px solid #4677ff; padding:0 8px 1px 0; }
+</style>
+</head>
+<body>
+<div class="overlay"></div>
+<div class="tabs"><div class="tab active">ClickGUI</div><div class="tab">HUD Editor</div></div>
+<div class="search">Search</div>
+
+<div class="panel" style="top:130px">
+  <div class="head"><span>Combat</span><span class="sign">−</span></div>
+  <div class="row on"><span>Kill Aura</span><span class="right">v</span></div>
+  <div class="setting"><span>Enabled</span><span class="toggle on"><span class="knob"></span></span></div>
+  <div class="setting"><span>Range</span><span><span style="color:#bbb">3.5 b</span><br><span class="track"><span class="fill" style="width:28%"></span><span class="thumb" style="left:28%"></span></span></span></div>
+  <div class="setting"><span>Delay</span><span><span style="color:#bbb">120 ms</span><br><span class="track"><span class="fill" style="width:24%"></span><span class="thumb" style="left:24%"></span></span></span></div>
+  <div class="setting"><span>Mode</span><span class="choice">Normal ›</span></div>
+  <div class="setting"><span>Label</span><span class="textval">Default</span></div>
+  <div class="row"><span>Aimbot</span><span class="right">›</span></div>
+  <div class="row"><span>Auto Weapon</span><span class="right">›</span></div>
+</div>
+
+<div class="panel" style="top:130px;left:250px">
+  <div class="head"><span>Movement</span><span class="sign">+</span></div>
+</div>
+<div class="panel" style="top:130px;left:480px">
+  <div class="head"><span>Render</span><span class="sign">+</span></div>
+</div>
+<div class="panel" style="top:130px;left:710px">
+  <div class="head"><span>World</span><span class="sign">+</span></div>
+</div>
+<div class="panel" style="top:130px;left:940px">
+  <div class="head"><span>Player</span><span class="sign">+</span></div>
+</div>
+</body>
+</html>

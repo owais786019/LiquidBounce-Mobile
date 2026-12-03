@@ -35,6 +35,8 @@ import net.ccbluex.liquidbounce.features.addon.AddonApi
 import net.ccbluex.liquidbounce.features.module.ClientModule
 import net.ccbluex.liquidbounce.features.module.ModuleCategories
 import net.ccbluex.liquidbounce.integration.backend.BrowserBackendManager
+import net.ccbluex.liquidbounce.integration.backend.backends.minecraftgui.MinecraftGuiBrowserBackend
+import net.ccbluex.liquidbounce.integration.ui.clickgui.NativeClickGuiScreen
 import net.ccbluex.liquidbounce.integration.interop.protocol.rest.v1.game.isTyping
 import net.ccbluex.liquidbounce.integration.screen.CustomScreenType
 import net.ccbluex.liquidbounce.integration.screen.ScreenManager
@@ -111,6 +113,12 @@ object ModuleClickGui :
 
     override fun onEnabled() {
         if (!LiquidBounce.isInitialized || !inGame) {
+            return
+        }
+
+        if (BrowserBackendManager.backend is MinecraftGuiBrowserBackend) {
+            mc.setScreen(NativeClickGuiScreen())
+            super.onEnabled()
             return
         }
 
