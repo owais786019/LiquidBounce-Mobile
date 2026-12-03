@@ -25,3 +25,7 @@ Task 3 CI: run 47084043736 compiled successfully but detekt failed on 3 Explicit
 Task 3 CI: run 47085317186 PASSED (8m23s) — compile, detekt, tests, theme build, artifacts.
 Gradle best-practices audit report: /tmp/opencode/gradle-audit.md (High 4, Medium 9, Recommendation 4). Verified audit and build-fix reports against files before edits.
 Gradle fixes: pinned Gradle 9.8.0-bin SHA-256 from services.gradle.org + gradle.org/release-checksums; added -Dfile.encoding=UTF-8 to org.gradle.jvmargs. Structural audit findings left unchanged pending Build Scan evidence.
+Gradle fixes CI: run 47086805995 PASSED (6m58s) — checksum and UTF-8 settings verified.
+Task 3: complete (commits e4cd468..656a298, CI 47086805995 passed).
+Pre-flight Task 4: consumes BrowserBackendManager.backend from Task 2. Ruling: expose a selection predicate so the HUD stage can decide before the backend starts; desktop CEF path stays unchanged.
+Task 4: Ruling: native HUD activation = native backend selected AND interop enabled. Existing NativeHudComponent instances keep their own render handlers; no duplicate renderer is added.
