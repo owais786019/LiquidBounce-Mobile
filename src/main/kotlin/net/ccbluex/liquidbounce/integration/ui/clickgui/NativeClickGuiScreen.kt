@@ -34,7 +34,6 @@ import net.ccbluex.liquidbounce.features.module.ModuleManager
 import net.ccbluex.liquidbounce.render.FontManager
 import net.ccbluex.liquidbounce.render.drawRoundedRect
 import net.ccbluex.liquidbounce.render.engine.type.Color4b
-import net.ccbluex.liquidbounce.utils.client.asPlainText
 import net.ccbluex.liquidbounce.utils.client.mc
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.screens.Screen
@@ -51,7 +50,10 @@ import java.io.File
  * All module settings stay reachable: groups expand, modes cycle, numbers and ranges use sliders,
  * booleans toggle and text values can be edited with the keyboard.
  */
-@Suppress("TooManyFunctions", "LongMethod", "LongParameterList", "MagicNumber")
+@Suppress(
+    "TooManyFunctions", "LongMethod", "LongParameterList", "MagicNumber",
+    "CognitiveComplexMethod", "ReturnCount"
+)
 class NativeClickGuiScreen : Screen(Component.literal("ClickGUI")) {
 
     private data class ClickArea(
@@ -95,7 +97,7 @@ class NativeClickGuiScreen : Screen(Component.literal("ClickGUI")) {
 
         if (panels.isEmpty()) {
             ModuleCategories.entries.forEach { category ->
-                panels += Panel(category, expanded = savedExpanded(category.tag))
+                panels += Panel(category, expanded = true)
             }
         }
 
@@ -127,8 +129,8 @@ class NativeClickGuiScreen : Screen(Component.literal("ClickGUI")) {
     }
 
     private fun drawSearch(graphics: GuiGraphicsExtractor) {
-        drawRoundedRect(
-            graphics, 10f, 10f, width - 10f, 42f, 8f,
+        graphics.drawRoundedRect(
+            10f, 10f, width - 10f, 42f, 8f,
             fillColor = Color4b(20, 20, 20, 255),
             outlineColor = Color4b(70, 70, 70, 255)
         )
@@ -147,13 +149,13 @@ class NativeClickGuiScreen : Screen(Component.literal("ClickGUI")) {
         val y1 = panel.y - panel.scroll
 
         val bodyHeight = if (panel.expanded) {
-            HEADER_HEIGHT + modules.sumOf { MODULE_HEIGHT + settingsHeight(it) } + 8f
+            HEADER_HEIGHT + modules.fold(0f) { acc, it -> acc + MODULE_HEIGHT + settingsHeight(it) } + 8f
         } else {
             HEADER_HEIGHT
         }
         val y2 = y1 + bodyHeight
 
-        drawRoundedRect(graphics, x1, y1, x2, y2, 6f, fillColor = PANEL_BG)
+        graphics.drawRoundedRect(x1, y1, x2, y2, 6f, fillColor = PANEL_BG)
         graphics.fill(x1.toInt(), y2.toInt() - 2, x2.toInt(), y2.toInt(), ACCENT_ARGB)
         text(graphics, panel.category.tag, x1 + 10f, y1 + 4f, WHITE)
         val toggleLabel = if (panel.expanded) "-" else "+"
@@ -165,7 +167,7 @@ class NativeClickGuiScreen : Screen(Component.literal("ClickGUI")) {
         var y = y1 + HEADER_HEIGHT
         modules.forEach { module ->
             text(graphics, module.name, x1 + 10f, y + 2f, if (module.enabled) ACCENT else WHITE)
-            val bind = module.keyBind.boundKey.displayName.string
+            val bind = module.bind.boundKey.displayName.string
             if (bind.isNotBlank() && bind != "None") {
                 text(graphics, bind, x2 - 54f, y + 2f, GREY)
             }
@@ -191,13 +193,14 @@ class NativeClickGuiScreen : Screen(Component.literal("ClickGUI")) {
 
     private fun settingsHeight(module: ClientModule): Float {
         if (module.name !in openModules) return 0f
-        return module.inner.filter { it.name != "Enabled" && visible(it) }.sumOf { valueHeight(it, 1) } + 4f
+        return module.inner.filter { it.name != "Enabled" && visible(it) }
+            .fold(0f) { acc, it -> acc + valueHeight(it, 1) } + 4f
     }
 
     private fun valueHeight(value: Value<*>, depth: Int): Float {
         val line = 13f
         return if (value is ValueGroup && value.name in openGroups) {
-            line + value.inner.filter(::visible).sumOf { valueHeight(it, depth + 1) }
+            line + value.inner.filter(::visible).fold(0f) { acc, it -> acc + valueHeight(it, depth + 1) }
         } else {
             line
         }
@@ -299,10 +302,10 @@ class NativeClickGuiScreen : Screen(Component.literal("ClickGUI")) {
     ) {
         text(graphics, label, x, y, if (enabled) ACCENT else WHITE)
         val trackX = x + width - 24f
-        drawRoundedRect(graphics, trackX, y, trackX + 22f, y + 11f, 5f,
+        graphics.drawRoundedRect(trackX, y, trackX + 22f, y + 11f, 5f,
             fillColor = if (enabled) ACCENT_DARK else Color4b(70, 70, 70, 255))
         val knobX = if (enabled) trackX + 12f else trackX + 1f
-        drawRoundedRect(graphics, knobX, y + 1f, knobX + 9f, y + 10f, 4f,
+        graphics.drawRoundedRect(knobX, y + 1f, knobX + 9f, y + 10f, 4f,
             fillColor = if (enabled) ACCENT else Color4b(200, 200, 200, 255))
         clickAreas += ClickArea(x, y, x + width, y + 13f, action)
     }
@@ -314,7 +317,7 @@ class NativeClickGuiScreen : Screen(Component.literal("ClickGUI")) {
         graphics.fill(x.toInt(), y.toInt(), (x + width).toInt(), (y + 2).toInt(), TRACK_ARGB)
         graphics.fill(x.toInt(), y.toInt(), (x + width * fraction).toInt(), (y + 2).toInt(), ACCENT_ARGB)
         clickAreas += ClickArea(x, y - 4f, x + width, y + 6f) {
-            val clickX = mouseXGui.coerceIn(x, x + width)
+            val clickX = mouseXGui.coerceIn(x.toDouble(), (x + width).toDouble())
             val next = bounds.first + (clickX - x) / width * (bounds.second - bounds.first)
             runCatching { value.setByString(formatNumber(next, value.valueType)) }
         }
@@ -377,7 +380,7 @@ class NativeClickGuiScreen : Screen(Component.literal("ClickGUI")) {
     }
 
     override fun charTyped(event: CharacterEvent): Boolean {
-        val character = event.codePoint.toChar()
+        val character = event.codepoint().toChar()
         if (editingSearch) {
             search += character
             return true
@@ -412,7 +415,7 @@ class NativeClickGuiScreen : Screen(Component.literal("ClickGUI")) {
         !value.notAnOption && value.visibleCondition.asBoolean
 
     private fun text(graphics: GuiGraphicsExtractor, value: String, x: Float, y: Float, color: Color4b) {
-        FontManager.FONT_RENDERER.draw(graphics, value.asPlainText(), x, y, color, scale = 0.5f)
+        FontManager.FONT_RENDERER.draw(graphics, Component.literal(value), x, y, color, scale = 0.5f)
     }
 
     private fun numericRange(range: ClosedRange<*>?): Pair<Double, Double>? = when (range) {
@@ -428,8 +431,11 @@ class NativeClickGuiScreen : Screen(Component.literal("ClickGUI")) {
     }
 
     private fun formatNumber(value: Double, type: ValueType): String =
-        if (type == ValueType.INT || type == ValueType.INT_RANGE) value.toInt().toString()
-        else value.toString()
+        if (type == ValueType.INT || type == ValueType.INT_RANGE) {
+            value.toInt().toString()
+        } else {
+            value.toString()
+        }
 
     private fun loadState() {
         runCatching {
@@ -460,8 +466,6 @@ class NativeClickGuiScreen : Screen(Component.literal("ClickGUI")) {
             stateFile.writeText(gson.toJson(state))
         }
     }
-
-    private fun savedExpanded(tag: String): Boolean = true
 
     private companion object {
         const val PANEL_WIDTH = 180f

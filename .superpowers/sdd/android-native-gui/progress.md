@@ -17,4 +17,7 @@ Task 1 review:
 - CI run 46864557888 pending (watch interval 2).
 Task 1: complete (commits 8908f56..0148a58, review clean, CI 46866837520 passed).
 Task 2: complete (commit bbf4f7c, review clean, CI 46868058804 passed).
-Task 3: pending — native ClickGUI screen.
+Task 3: code complete — native ClickGUI screen (commit e4cd468).
+Task 3 CI: run 47081561918 failed on 15 Kotlin compile errors + 7 detekt findings.
+Task 3 fix: mc.gui.setScreen, Component.literal, graphics.drawRoundedRect extension, fold instead of ambiguous sumOf, module.bind, CharacterEvent.codepoint(), Double coercion, targeted detekt suppressions, removed constant helper. Verified by diff review; CI re-run pending.
+CI cache: added npm cache keyed to src-theme/package-lock.json; Gradle setup was already cached via gradle/actions/setup-gradle@v4.

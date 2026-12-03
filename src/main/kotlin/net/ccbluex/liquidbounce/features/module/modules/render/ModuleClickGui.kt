@@ -117,7 +117,7 @@ object ModuleClickGui :
         }
 
         if (BrowserBackendManager.backend is MinecraftGuiBrowserBackend) {
-            mc.setScreen(NativeClickGuiScreen())
+            mc.gui.setScreen(NativeClickGuiScreen())
             super.onEnabled()
             return
         }
