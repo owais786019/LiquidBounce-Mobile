@@ -22,3 +22,6 @@ Task 3 CI: run 47081561918 failed on 15 Kotlin compile errors + 7 detekt finding
 Task 3 fix: mc.gui.setScreen, Component.literal, graphics.drawRoundedRect extension, fold instead of ambiguous sumOf, module.bind, CharacterEvent.codepoint(), Double coercion, targeted detekt suppressions, removed constant helper. Verified by diff review; CI re-run pending.
 CI cache: added npm cache keyed to src-theme/package-lock.json; Gradle setup was already cached via gradle/actions/setup-gradle@v4.
 Task 3 CI: run 47084043736 compiled successfully but detekt failed on 3 ExplicitItLambdaMultipleParameters findings in fold lambdas; renamed lambda parameters and pushed follow-up.
+Task 3 CI: run 47085317186 PASSED (8m23s) — compile, detekt, tests, theme build, artifacts.
+Gradle best-practices audit report: /tmp/opencode/gradle-audit.md (High 4, Medium 9, Recommendation 4). Verified audit and build-fix reports against files before edits.
+Gradle fixes: pinned Gradle 9.8.0-bin SHA-256 from services.gradle.org + gradle.org/release-checksums; added -Dfile.encoding=UTF-8 to org.gradle.jvmargs. Structural audit findings left unchanged pending Build Scan evidence.
