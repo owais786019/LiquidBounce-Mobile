@@ -21,3 +21,4 @@ Task 3: code complete — native ClickGUI screen (commit e4cd468).
 Task 3 CI: run 47081561918 failed on 15 Kotlin compile errors + 7 detekt findings.
 Task 3 fix: mc.gui.setScreen, Component.literal, graphics.drawRoundedRect extension, fold instead of ambiguous sumOf, module.bind, CharacterEvent.codepoint(), Double coercion, targeted detekt suppressions, removed constant helper. Verified by diff review; CI re-run pending.
 CI cache: added npm cache keyed to src-theme/package-lock.json; Gradle setup was already cached via gradle/actions/setup-gradle@v4.
+Task 3 CI: run 47084043736 compiled successfully but detekt failed on 3 ExplicitItLambdaMultipleParameters findings in fold lambdas; renamed lambda parameters and pushed follow-up.

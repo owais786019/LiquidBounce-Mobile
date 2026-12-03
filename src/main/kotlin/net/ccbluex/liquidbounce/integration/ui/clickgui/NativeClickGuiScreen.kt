@@ -149,7 +149,7 @@ class NativeClickGuiScreen : Screen(Component.literal("ClickGUI")) {
         val y1 = panel.y - panel.scroll
 
         val bodyHeight = if (panel.expanded) {
-            HEADER_HEIGHT + modules.fold(0f) { acc, it -> acc + MODULE_HEIGHT + settingsHeight(it) } + 8f
+            HEADER_HEIGHT + modules.fold(0f) { acc, module -> acc + MODULE_HEIGHT + settingsHeight(module) } + 8f
         } else {
             HEADER_HEIGHT
         }
@@ -194,13 +194,13 @@ class NativeClickGuiScreen : Screen(Component.literal("ClickGUI")) {
     private fun settingsHeight(module: ClientModule): Float {
         if (module.name !in openModules) return 0f
         return module.inner.filter { it.name != "Enabled" && visible(it) }
-            .fold(0f) { acc, it -> acc + valueHeight(it, 1) } + 4f
+            .fold(0f) { acc, value -> acc + valueHeight(value, 1) } + 4f
     }
 
     private fun valueHeight(value: Value<*>, depth: Int): Float {
         val line = 13f
         return if (value is ValueGroup && value.name in openGroups) {
-            line + value.inner.filter(::visible).fold(0f) { acc, it -> acc + valueHeight(it, depth + 1) }
+            line + value.inner.filter(::visible).fold(0f) { acc, child -> acc + valueHeight(child, depth + 1) }
         } else {
             line
         }
